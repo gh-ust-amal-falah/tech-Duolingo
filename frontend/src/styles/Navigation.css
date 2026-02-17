@@ -1,0 +1,183 @@
+/* ================= NAVBAR ================= */
+
+.navbar {
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 0.9rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+/* ================= CONTAINER ================= */
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ================= LOGO ================= */
+
+.logo-image {
+  height: 65px;
+  width: auto;
+  object-fit: contain;
+  backdrop-filter: initial;
+}
+
+.logo-text {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #0a0a0a;
+}
+
+
+.nav-logo {
+  color: #0f172a;
+  font-size: 1.6rem;
+  font-weight: 900;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  letter-spacing: -0.5px;
+}
+
+.logo-icon {
+  font-size: 2.2rem;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.15));
+}
+
+/* ================= MENU ================= */
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 2.2rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-item .nav-link {
+  color: #0f172a;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+/* Hover underline animation */
+.nav-item .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.nav-item .nav-link:hover::after {
+  width: 60%;
+}
+
+.nav-item .nav-link:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+/* Active link */
+.nav-item .nav-link.active {
+  background: rgba(99, 102, 241, 0.15);
+  color: #4f46e5;
+}
+
+/* Admin Highlight */
+.nav-item .nav-link.admin {
+  background: rgba(245, 158, 11, 0.25);
+  color: #92400e;
+}
+
+/* ================= AUTH BUTTONS ================= */
+
+.nav-auth {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.btn {
+  padding: 0.55rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 0.95rem;
+  border: none;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Login */
+.btn-login {
+  background: rgba(255, 255, 255, 0.6);
+  color: #0f172a;
+}
+
+.btn-login:hover {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+/* Signup */
+.btn-signup {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+}
+
+.btn-signup:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(99, 102, 241, 0.45);
+}
+
+/* Logout */
+.btn-logout {
+  background: rgba(15, 23, 42, 0.9);
+  color: #ffffff;
+}
+
+.btn-logout:hover {
+  background: #ef4444;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+  .nav-container {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .nav-menu {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+
+  .nav-auth {
+    justify-content: center;
+  }
+}
